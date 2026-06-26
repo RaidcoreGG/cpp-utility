@@ -6,11 +6,13 @@
 /// Authors      :  K. Bieniek
 ///----------------------------------------------------------------------------------------------------
 
-#ifndef INPUTS_H
-#define INPUTS_H
+#pragma once
 
-#include <Windows.h>
+#include <windows.h>
 
+///----------------------------------------------------------------------------------------------------
+/// EMouseButtons Enumeration
+///----------------------------------------------------------------------------------------------------
 enum class EMouseButtons
 {
 	None,
@@ -22,17 +24,32 @@ enum class EMouseButtons
 };
 
 ///----------------------------------------------------------------------------------------------------
-/// KeystrokeMessageFlags/KeyLParam struct
+/// EModifiers Enumeration
 ///----------------------------------------------------------------------------------------------------
-typedef struct KeystrokeMessageFlags
+enum class EModifiers
 {
-	unsigned RepeatCount		: 16;
-	unsigned ScanCode			: 8;
-	unsigned ExtendedFlag		: 1;
-	unsigned Reserved			: 4;
-	unsigned ContextCode		: 1;
-	unsigned PreviousKeyState	: 1;
-	unsigned TransitionState	: 1;
+	None  = 0,
+	Shift = 1 << 0,
+	Ctrl  = 1 << 1,
+	Alt   = 1 << 2
+};
+
+#ifdef DEFINE_ENUM_FLAG_OPERATORS
+DEFINE_ENUM_FLAG_OPERATORS(EModifiers);
+#endif
+
+///----------------------------------------------------------------------------------------------------
+/// KeystrokeMessageFlags struct
+///----------------------------------------------------------------------------------------------------
+struct KeystrokeMessageFlags
+{
+	unsigned RepeatCount      : 16;
+	unsigned ScanCode         : 8;
+	unsigned ExtendedFlag     : 1;
+	unsigned Reserved         : 4;
+	unsigned ContextCode      : 1;
+	unsigned PreviousKeyState : 1;
+	unsigned TransitionState  : 1;
 
 	///----------------------------------------------------------------------------------------------------
 	/// GetScanCode:
@@ -42,7 +59,7 @@ typedef struct KeystrokeMessageFlags
 
 	KeystrokeMessageFlags() = default;
 	KeystrokeMessageFlags(LPARAM aLParam);
-} KeyLParam;
+};
 
 ///----------------------------------------------------------------------------------------------------
 /// LParamToKMF:
@@ -79,12 +96,9 @@ WPARAM GetMouseMessageWPARAM(EMouseButtons aMouseButton, bool aIsCtrl, bool aIsS
 ///----------------------------------------------------------------------------------------------------
 namespace Inputs
 {
-
 	///----------------------------------------------------------------------------------------------------
 	/// IsCursorHidden:
 	/// 	Returns true if the cursor is hidden.
 	///----------------------------------------------------------------------------------------------------
 	bool IsCursorHidden();
 }
-
-#endif

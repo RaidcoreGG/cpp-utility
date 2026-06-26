@@ -6,14 +6,10 @@
 /// Authors      :  K. Bieniek
 ///----------------------------------------------------------------------------------------------------
 
-#ifndef CMDLINE_H
-#define CMDLINE_H
-
-#pragma comment(lib, "Shell32.lib")
+#pragma once
 
 #include <string>
 #include <vector>
-#include <Windows.h>
 
 ///----------------------------------------------------------------------------------------------------
 /// CmdLine Namespace
@@ -38,5 +34,3 @@ namespace CmdLine
 	///----------------------------------------------------------------------------------------------------
 	std::vector<std::string> Parse();
 }
-
-#endif

@@ -18,7 +18,7 @@ namespace Memory
 			{
 				/* near jmp */
 				/* address is relative to after jmp */
-				aPointer += 5 + *(__unaligned signed int*)&aPointer[1]; // jmp +imm32
+				aPointer += 5 + *(__unaligned signed int*) & aPointer[1]; // jmp +imm32
 			}
 			else if (aPointer[0] == 0xFF && aPointer[1] == 0x25)
 			{
@@ -26,9 +26,9 @@ namespace Memory
 				/* x64: address is relative to after jmp */
 				/* x86: absolute address can be read directly */
 #ifdef _WIN64
-				aPointer += 6 + *(__unaligned signed int*)&aPointer[2]; // jmp [+imm32]
+				aPointer += 6 + *(__unaligned signed int*) & aPointer[2]; // jmp [+imm32]
 #else
-				aPointer = *(__unaligned signed int*)&aPointer[2]; // jmp [imm32]
+				aPointer = *(__unaligned signed int*) & aPointer[2]; // jmp [imm32]
 #endif
 				/* dereference to get the actual target address */
 				aPointer = *(__unaligned PBYTE*)aPointer;

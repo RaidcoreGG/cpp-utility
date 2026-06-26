@@ -6,11 +6,11 @@
 /// Authors      :  K. Bieniek
 ///----------------------------------------------------------------------------------------------------
 
+#include "Time.h"
+
 #include <chrono>
 #include <iomanip>
 #include <sstream>
-
-#include "Time.h"
 
 namespace Time
 {

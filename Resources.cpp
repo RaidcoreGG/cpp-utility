@@ -6,9 +6,9 @@
 /// Authors      :  K. Bieniek
 ///----------------------------------------------------------------------------------------------------
 
-#include <fstream>
-
 #include "Resources.h"
+
+#include <fstream>
 
 namespace Resources
 {

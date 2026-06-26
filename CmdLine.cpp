@@ -8,7 +8,7 @@
 
 #include "CmdLine.h"
 
-#include <Windows.h>
+#include <windows.h>
 #include <shellapi.h>
 
 #include "Strings.h"
@@ -55,10 +55,7 @@ namespace CmdLine
 				{
 					const std::string& argVal = s_Arguments[i + 1];
 
-					if (!String::StartsWith(argVal, "-"))
-					{
-						return argVal;
-					}
+					return argVal;
 				}
 
 				break;

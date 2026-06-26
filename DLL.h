@@ -6,10 +6,9 @@
 /// Authors      :  K. Bieniek
 ///----------------------------------------------------------------------------------------------------
 
-#ifndef DLL_H
-#define DLL_H
+#pragma once
 
-#include <Windows.h>
+#include <windows.h>
 
 ///----------------------------------------------------------------------------------------------------
 /// DLL Namespace
@@ -22,5 +21,3 @@ namespace DLL
 	///----------------------------------------------------------------------------------------------------
 	bool FindFunction(HMODULE aModule, LPVOID aFunction, LPCSTR aName);
 }
-
-#endif

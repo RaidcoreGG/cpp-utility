@@ -8,11 +8,11 @@
 
 #include "Strings.h"
 
-#include <Windows.h>
-
 #include <algorithm>
 #include <cstdarg>
+#include <format>
 #include <stringapiset.h>
+#include <windows.h>
 
 namespace String
 {
@@ -83,7 +83,7 @@ namespace String
 		{
 			return false;
 		}
-		
+
 		aString = aString.substr(aString.length() - aStringFind.length(), aStringFind.length());
 
 		if (aString == aStringFind)
@@ -117,7 +117,11 @@ namespace String
 			sz /= 1024;
 		}
 
+#if __cplusplus >= 202002L
+		return std::format("{:.2f} {}", sz, sizes[order]);
+#else
 		return Format("%.2f %s", sz, sizes[order]);
+#endif
 	}
 
 	std::string FormatNumber(int aNumber, char aSeparator)
@@ -155,20 +159,37 @@ namespace String
 
 	std::string FormatNumberDenominated(float aNumber)
 	{
-		if (aNumber >= 1000000000)
+#if __cplusplus >= 202002L
+		if (aNumber >= 1'000'000'000.0f)
 		{
-			return String::Format("%.1fB", aNumber / 1000000000);
+			return std::format("{:.1f}B", aNumber / 1'000'000'000.0f);
 		}
-		else if (aNumber >= 1000000)
+		else if (aNumber >= 1'000'000.0f)
 		{
-			return String::Format("%.1fM", aNumber / 1000000);
+			return std::format("{:.1f}M", aNumber / 1'000'000.0f);
 		}
-		else if (aNumber >= 1000)
+		else if (aNumber >= 1'000.0f)
 		{
-			return String::Format("%.1fK", aNumber / 1000);
+			return std::format("{:.1f}K", aNumber / 1'000.0f);
+		}
+
+		return std::format("{:.0f}", aNumber);
+#else
+		if (aNumber >= 1'000'000'000.0f)
+		{
+			return String::Format("%.1fB", aNumber / 1'000'000'000.0f);
+		}
+		else if (aNumber >= 1'000'000.0f)
+		{
+			return String::Format("%.1fM", aNumber / 1'000'000.0f);
+		}
+		else if (aNumber >= 1'000.0f)
+		{
+			return String::Format("%.1fK", aNumber / 1'000.0f);
 		}
 
 		return String::Format("%.0f", aNumber);
+#endif
 	}
 
 	std::string Normalize(const std::string& aString)
