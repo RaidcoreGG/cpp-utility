@@ -19,5 +19,10 @@ namespace DLL
 	/// FindFunction:
 	/// 	Returns true if the function was found and writes it to aFunction.
 	///----------------------------------------------------------------------------------------------------
-	bool FindFunction(HMODULE aModule, LPVOID aFunction, LPCSTR aName);
+	inline bool FindFunction(HMODULE aModule, LPVOID aFunction, LPCSTR aName)
+	{
+		FARPROC* fp = (FARPROC*)aFunction;
+		*fp = aModule ? GetProcAddress(aModule, aName) : 0;
+		return (*fp != 0);
+	}
 }
