@@ -86,7 +86,15 @@ namespace URL
 			return aUrl;
 		}
 
-		return aUrl.substr(idx);
+		std::string result = aUrl.substr(idx);
+
+		/* Remove trailing slash. */
+		if (result.ends_with('/'))
+		{
+			result.pop_back();
+		}
+
+		return result;
 	}
 
 	///----------------------------------------------------------------------------------------------------
