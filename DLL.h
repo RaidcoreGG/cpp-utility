@@ -11,6 +11,21 @@
 #include <windows.h>
 
 ///----------------------------------------------------------------------------------------------------
+/// GetCurrentModule:
+/// 	Returns the module handle of the current module.
+///----------------------------------------------------------------------------------------------------
+inline HMODULE GetCurrentModule()
+{
+	HMODULE h = nullptr;
+	GetModuleHandleExA(
+		GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+		(LPCSTR)&GetCurrentModule,
+		&h
+	);
+	return h;
+}
+
+///----------------------------------------------------------------------------------------------------
 /// DLL Namespace
 ///----------------------------------------------------------------------------------------------------
 namespace DLL
