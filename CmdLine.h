@@ -8,10 +8,11 @@
 
 #pragma once
 
+#include <windows.h>
+
 #include <shellapi.h>
 #include <string>
 #include <vector>
-#include <windows.h>
 
 #include "Strings.h"
 
