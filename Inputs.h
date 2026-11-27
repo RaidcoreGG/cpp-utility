@@ -12,34 +12,6 @@
 #include <windows.h>
 
 ///----------------------------------------------------------------------------------------------------
-/// EMouseButtons Enumeration
-///----------------------------------------------------------------------------------------------------
-enum class EMouseButtons
-{
-	None,
-	LMB,
-	RMB,
-	MMB,
-	M4,
-	M5
-};
-
-///----------------------------------------------------------------------------------------------------
-/// EModifiers Enumeration
-///----------------------------------------------------------------------------------------------------
-enum class EModifiers
-{
-	None  = 0,
-	Shift = 1 << 0,
-	Ctrl  = 1 << 1,
-	Alt   = 1 << 2
-};
-
-#ifdef DEFINE_ENUM_FLAG_OPERATORS
-DEFINE_ENUM_FLAG_OPERATORS(EModifiers);
-#endif
-
-///----------------------------------------------------------------------------------------------------
 /// KeystrokeMessageFlags struct
 ///----------------------------------------------------------------------------------------------------
 struct KeystrokeMessageFlags
@@ -139,27 +111,27 @@ inline LPARAM GetKeyMessageLPARAM_ScanCode(unsigned short aScanCode, bool aIsDow
 /// GetMouseMessageWPARAM:
 /// 	Creates an WPARAM for mouse messages.
 ///----------------------------------------------------------------------------------------------------
-inline WPARAM GetMouseMessageWPARAM(EMouseButtons aMouseButton, bool aIsCtrl, bool aIsShift, bool aIsDown)
+inline WPARAM GetMouseMessageWPARAM(uint32_t aMouseButton, bool aIsCtrl, bool aIsShift, bool aIsDown)
 {
 	int lo = 0;
 	int ho = 0;
 
 	switch (aMouseButton)
 	{
-		case EMouseButtons::LMB:
+		case MK_LBUTTON:
 			lo = aIsDown ? MK_LBUTTON : 0;
 			break;
-		case EMouseButtons::RMB:
+		case MK_RBUTTON:
 			lo = aIsDown ? MK_RBUTTON : 0;
 			break;
-		case EMouseButtons::MMB:
+		case MK_MBUTTON:
 			lo = aIsDown ? MK_MBUTTON : 0;
 			break;
-		case EMouseButtons::M4:
+		case MK_XBUTTON1:
 			lo = aIsDown ? MK_XBUTTON1 : 0;
 			ho = XBUTTON1;
 			break;
-		case EMouseButtons::M5:
+		case MK_XBUTTON2:
 			lo = aIsDown ? MK_XBUTTON2 : 0;
 			ho = XBUTTON2;
 			break;
